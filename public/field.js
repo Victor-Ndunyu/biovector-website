@@ -51,6 +51,9 @@ const groups=all('.navgroup button')
 function collapse(except){
  for(const b of groups)if(b!==except){b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true}
 }
+nav.addEventListener('click',e=>{if(e.target.closest('a')){collapse();toggle(false)}})
+$('header').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))toggle(false)})
+matchMedia('(max-width:1100px)').addEventListener('change',()=>{collapse();toggle(false)})
 for(const b of groups){
  b.onclick=()=>{collapse(b);const panel=b.nextElementSibling;panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden))}
  b.parentElement.onfocusout=e=>{if(!b.parentElement.contains(e.relatedTarget))collapse()}
