@@ -1,1 +1,29 @@
-{"name":"biovector-website","compatibility_date":"2026-01-01","assets":{"directory":"./dist"}}
+{
+  "name": "biovector-website",
+  "compatibility_date": "2026-01-01",
+  "main": "worker.mjs",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "biovector-enquiries",
+      "database_id": "b27d32c8-769b-487e-a377-cec3b31f2ad5"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LIMIT",
+      "namespace_id": "4172",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ]
+}
