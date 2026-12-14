@@ -60,3 +60,13 @@ document.addEventListener('keydown',e=>{
  const b=groups.find(x=>!x.nextElementSibling.hidden)
  if(e.key==='Escape'&&b){e.stopImmediatePropagation();collapse();b.focus()}
 },true)
+
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const seen=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   entry.target.classList.add('inview')
+   seen.unobserve(entry.target)
+  }
+ },{rootMargin:'0px 0px -8% 0px'})
+ all('.spread,.index,.purpose,.invite,footer').forEach(el=>seen.observe(el))
+}
