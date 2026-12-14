@@ -43,7 +43,7 @@ if(form){
  const data=await res.json()
  if(!res.ok||!data.reference)throw Error()
  form.reset();status.textContent='Enquiry recorded. Keep this reference — '+data.reference
- }catch{status.textContent='We could not confirm receipt. Your message is still here. Please email info@biovectorafrica.com.'}
+ }catch{status.textContent='We could not confirm receipt. Your message is still here. Please email contact@biovectorafrica.com.'}
  finally{btn.disabled=false}
  }
 }

@@ -1,6 +1,6 @@
 const json=(status,reference)=>Response.json({reference},{status,headers:{'Cache-Control':'no-store'}})
 export default {
- async fetch(req,env){
+ async fetch(req,env,ctx){
  const url=new URL(req.url)
  const legacy={'gallery.biovectorafrica.com':'/gallery','insights.biovectorafrica.com':'/insights','capabilities.biovectorafrica.com':'/capabilities'}
  if(Object.hasOwn(legacy,url.hostname)){
@@ -28,8 +28,21 @@ export default {
  env.DB.prepare('CREATE TABLE IF NOT EXISTS enquiries (reference TEXT PRIMARY KEY,created_at TEXT DEFAULT CURRENT_TIMESTAMP,name TEXT,email TEXT,topic TEXT,message TEXT)'),
  env.DB.prepare('INSERT INTO enquiries(reference,name,email,topic,message) VALUES (?,?,?,?,?)').bind(ref,name.trim(),email.trim(),topic,message.trim())
  ])
- if(result[1].success&&result[1].meta.changes===1)return json(201,ref)
+ if(result[1].success&&result[1].meta.changes===1){
+   if(env.EMAIL)ctx.waitUntil(notify(env,ref,topic))
+   return json(201,ref)
+ }
  }catch{console.error('Enquiry could not be saved')}
  return json(503)
  }
+}
+async function notify(env,reference,topic){
+ try{
+  await env.EMAIL.send({
+   from:'website@alerts.biovectorafrica.com',
+   to:'contact@biovectorafrica.com',
+   subject:'Biovector website enquiry '+reference,
+   text:'New enquiry recorded.\n\nReference: '+reference+'\nArea: '+topic+'\n\nOpen Cloudflare D1, select biovector-enquiries and open the enquiries table to read the message.'
+  })
+ }catch(error){console.error('Notification failed',reference,error.code||'unknown')}
 }

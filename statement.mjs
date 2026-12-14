@@ -27,7 +27,7 @@ export function statement(services){
  line(196,'Working together',23,'C')
  paragraph(169,'We start with a question, agree on the setting and define how findings will be reviewed. Ask about grant collaboration or a four to eight week feasibility pilot. Timing and deliverables depend on the agreed scope.',83)
  content+=green+' rg 46 94 503 0.6 re f\n'
- line(70,'info@biovectorafrica.com       +254 739 821806       biovectorafrica.com',11,'B')
+ line(70,'contact@biovectorafrica.com       +254 739 821806       biovectorafrica.com',11,'B')
  const obj=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /A 5 0 R /B 6 0 R /C 7 0 R >> >> >>','<< /Length '+content.length+' >>\nstream\n'+content+'endstream',...['Helvetica','Helvetica-Bold','Times-Roman'].map(f=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' >>')]
  let pdf='%PDF-1.4\n',xref='xref\n0 8\n0000000000 65535 f \n'
  obj.forEach((o,i)=>{xref+=String(pdf.length).padStart(10,'0')+' 00000 n \n';pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'})
