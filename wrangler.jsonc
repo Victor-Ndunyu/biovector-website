@@ -25,5 +25,11 @@
         "period": 60
       }
     }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "contact@biovectorafrica.com"
+    }
   ]
 }
