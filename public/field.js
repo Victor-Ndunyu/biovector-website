@@ -47,3 +47,16 @@ if(form){
  finally{btn.disabled=false}
  }
 }
+const groups=all('.navgroup button')
+function collapse(except){
+ for(const b of groups)if(b!==except){b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true}
+}
+for(const b of groups){
+ b.onclick=()=>{collapse(b);const panel=b.nextElementSibling;panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden))}
+ b.parentElement.onfocusout=e=>{if(!b.parentElement.contains(e.relatedTarget))collapse()}
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.navgroup'))collapse()})
+document.addEventListener('keydown',e=>{
+ const b=groups.find(x=>!x.nextElementSibling.hidden)
+ if(e.key==='Escape'&&b){e.stopImmediatePropagation();collapse();b.focus()}
+},true)
