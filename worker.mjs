@@ -2,6 +2,10 @@ const json=(status,reference)=>Response.json({reference},{status,headers:{'Cache
 export default {
  async fetch(req,env){
  const url=new URL(req.url)
+ const legacy={'gallery.biovectorafrica.com':'/gallery','insights.biovectorafrica.com':'/insights','capabilities.biovectorafrica.com':'/capabilities'}
+ if(Object.hasOwn(legacy,url.hostname)){
+ url.pathname=legacy[url.hostname];url.hostname='biovectorafrica.com';return Response.redirect(url,301)
+ }
  if(url.hostname==='www.biovectorafrica.com'){url.hostname='biovectorafrica.com';return Response.redirect(url,308)}
  if(url.pathname!=='/api/enquiry'){
  const r=await env.ASSETS.fetch(req)

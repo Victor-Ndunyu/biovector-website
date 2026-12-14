@@ -1,59 +1,9 @@
-# Biovector Innovations — Website Source
+# Biovector Innovations
+Run `node build.mjs` (Node 22+) to generate the 19 HTML pages, sitemap, robots file and one-page capability PDF under dist. Builds check page links and one H1 per page. No package installation required.
 
-Pure HTML/CSS/JS source code for [biovectorafrica.com](https://biovectorafrica.com) — a science-led vector control and biosecurity company based in Nairobi, Kenya.
+Cloudflare Workers Builds tracks main. Build command: node build.mjs. Deployment: npx wrangler deploy. The Worker configuration is in wrangler.jsonc. Preserve dashboard-managed domains and R2 asset URLs. Roll back through Deployments to a previously verified version if needed.
 
-## Pages
-
-| File | Description |
-|---|---|
-| `index.html` | Homepage — hero slideshow, insights preview, photo rail, services, pilot CTA, contact |
-| `capabilities.html` | Why Biovector — NGO & government panel, farm & agribusiness panel, how we work |
-| `insights.html` | Insights hub + 3 full articles on dengue surveillance, blood safety, and entomology |
-| `gallery.html` | Field photography — masonry grid with filter bar and lightbox |
-| `privacy.html` | Privacy policy |
-| `terms.html` | Terms of use |
-
-## Structure
-
-```
-biovector-website/
-├── index.html
-├── capabilities.html
-├── insights.html
-├── gallery.html
-├── privacy.html
-├── terms.html
-├── css/
-│   ├── global.css        # Design system, nav, footer, modal, forms
-│   ├── home.css          # Homepage-specific styles
-│   ├── capabilities.css  # Capabilities page styles
-│   ├── insights.css      # Article layout, TOC, callout blocks
-│   ├── gallery.css       # Masonry grid, filter bar, lightbox
-│   └── legal.css         # Privacy & terms typography
-└── js/
-    └── main.js           # Nav, modal, forms, slideshow, scroll-reveal
-```
-
-## Tech Stack
-
-- **Pure HTML5 / CSS3 / Vanilla JS** — zero frameworks, zero dependencies
-- Google Fonts (Cormorant Garamond + DM Sans + DM Mono)
-- All images served from `assets.biovectorafrica.com`
-
-## Features
-
-- Animated hero image slideshow
-- Partner modal with multi-step form, real-time progress bar, and success state
-- Scroll-reveal animations
-- Responsive mobile hamburger nav
-- Gallery filter + lightbox with keyboard navigation
-- Contact form with validation
-- Auto-hiding nav on scroll
-
-## Live Site
-
-[biovectorafrica.com](https://biovectorafrica.com)
-
----
-
-© 2026 Biovector Innovations Ltd · Nairobi, Kenya
+- build.mjs contains the shared site templates and routes. Edit content/*.json and content/*.html for articles, field photography, services and legal text.
+- public/field.css and public/field.js are the active interface. Original root HTML, js and css are retained as migration references only and are not deployed. Do not publish the source directory.
+- worker.mjs stores validated POST /api/enquiry requests privately in D1. Review via Cloudflare D1 > biovector-enquiries > Explore Data > enquiries. No notification provider is enabled. Never commit enquiry data.
+- Confirm image rights, author credits, organisational history, project outcomes and named partnerships with the business before adding claims.

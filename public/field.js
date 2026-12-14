@@ -11,7 +11,7 @@ function scrollUpdate(){
 }
 addEventListener('scroll',scrollUpdate,{passive:true});scrollUpdate()
 for(const a of all('[data-photo]')){
- const update=()=>{const pic=$('.index img');pic.src=a.dataset.photo;pic.alt=a.dataset.alt;$('.index div small').textContent='Field notes / '+a.querySelector('small').textContent}
+ const update=()=>{const pic=$('.index img');pic.src=a.dataset.photo;pic.alt=a.dataset.alt;$('.index div small').textContent='Field photography / '+a.querySelector('small').textContent}
  a.onfocus=a.onmouseenter=update
 }
 const gallery=all('[data-category]'),dialog=$('dialog')
@@ -27,7 +27,7 @@ if(dialog){
  $('#close').onclick=()=>dialog.close();$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1)
  dialog.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}
 }
-if($('#print'))$('#print').onclick=()=>print()
+
 const old={'#team':'/about#team','#partners':'/partnerships','#contact':'/contact','#research':'/work','#vector':'/services/vector-research-surveillance','#biosecurity':'/services/biosecurity','#training':'/services/training','#services':'/services','#partner':'/partnerships'}
 if(location.pathname==='/'&&Object.hasOwn(old,location.hash))location.replace(old[location.hash])
 if(location.hash.startsWith('#insights-')){const a=document.getElementById(location.hash.slice(1));if(a?.href)location.replace(a.href)}
