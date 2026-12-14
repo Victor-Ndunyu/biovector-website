@@ -1,0 +1,11 @@
+{
+  "name": "biovector-website",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test worker.test.mjs"
+  },
+  "optionalDependencies": {
+    "sharp": "0.34.5"
+  }
+}
