@@ -38,11 +38,18 @@ export default {
 }
 async function notify(env,reference,topic){
  try{
-  await env.EMAIL.send({
+  const sent=await env.EMAIL.send({
    from:'website@alerts.biovectorafrica.com',
    to:'contact@biovectorafrica.com',
    subject:'Biovector website enquiry '+reference,
    text:'New enquiry recorded.\n\nReference: '+reference+'\nArea: '+topic+'\n\nOpen Cloudflare D1, select biovector-enquiries and open the enquiries table to read the message.'
   })
- }catch(error){console.error('Notification failed',reference,error.code||'unknown')}
+  await logResult(env,reference,'accepted',sent?.messageId||'')
+ }catch(error){await logResult(env,reference,'failed',error.code||'unknown')}
+}
+async function logResult(env,reference,status,detail){
+ await env.DB.batch([
+  env.DB.prepare('CREATE TABLE IF NOT EXISTS notification_log (reference TEXT PRIMARY KEY, status TEXT, detail TEXT, recorded_at TEXT DEFAULT CURRENT_TIMESTAMP)'),
+  env.DB.prepare('INSERT OR REPLACE INTO notification_log(reference,status,detail) VALUES (?,?,?)').bind(reference,status,String(detail).slice(0,200))
+ ])
 }
